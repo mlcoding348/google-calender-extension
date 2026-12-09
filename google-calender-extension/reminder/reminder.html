@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Upcoming Event Reminder</title>
+    <link rel="stylesheet" href="reminder.css" />
+  </head>
+  <body>
+    <div class="reminder-shell">
+      <div id="accentBar" class="accent-bar"></div>
+
+      <header class="reminder-header">
+        <div class="calendar-pill">
+          <span id="calendarDot" class="calendar-dot"></span>
+          <span id="calendarName" class="calendar-name">Google Calendar</span>
+        </div>
+        <span id="countdownPill" class="countdown-pill">Starts in 1m</span>
+      </header>
+
+      <main class="reminder-body">
+        <p id="statusKicker" class="status-kicker">1-MINUTE PRE-START ALERT</p>
+        <h1 id="eventTitle" class="event-title">Loading event…</h1>
+
+        <div class="meta-stack">
+          <div class="meta-row">
+            <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+            <span id="eventTimeRange" class="meta-value"></span>
+          </div>
+
+          <div id="locationRow" class="meta-row hidden">
+            <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span id="eventLocation" class="meta-value"></span>
+          </div>
+        </div>
+      </main>
+
+      <footer class="reminder-footer">
+        <button id="snoozeBtn" type="button" class="btn btn-secondary">
+          Snooze 5 min
+        </button>
+        <button id="dismissBtn" type="button" class="btn btn-primary">
+          Dismiss
+        </button>
+      </footer>
+    </div>
+
+    <script src="reminder.js"></script>
+  </body>
+</html>

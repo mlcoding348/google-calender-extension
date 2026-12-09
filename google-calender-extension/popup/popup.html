@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>google-calender-extension</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Persistent Sticky Header: Master Switch + All Events Strip -->
+      <header class="persistent-header">
+        <div class="header-top">
+          <div class="brand-block">
+            <img src="../icons/icon48.png" alt="" class="brand-icon" width="24" height="24" />
+            <div class="brand-text">
+              <h1 class="brand-title">Calendar Alerts</h1>
+              <p id="accountSubtitle" class="brand-subtitle">Checking account…</p>
+            </div>
+          </div>
+
+          <div class="header-controls">
+            <button
+              id="syncBtn"
+              type="button"
+              class="icon-btn"
+              title="Sync calendars and events now"
+              aria-label="Sync now"
+            >
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                <path d="M16 16h5v5" />
+              </svg>
+            </button>
+
+            <label class="master-toggle" for="masterSwitch" title="Global ON/OFF alerts switch">
+              <span id="masterLabel" class="master-label">ON</span>
+              <input id="masterSwitch" type="checkbox" class="sr-only" checked />
+              <span class="switch-track" aria-hidden="true">
+                <span class="switch-thumb"></span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div id="pausedBanner" class="paused-banner hidden" role="status">
+          <span class="paused-dot" aria-hidden="true"></span>
+          <span>Alerts paused — notifications and 1-minute popups are muted.</span>
+        </div>
+
+        <!-- Persistent All Events Header Section -->
+        <section id="headerEventsSection" class="header-events" aria-label="All upcoming events">
+          <div class="header-events-bar">
+            <div class="header-events-title-group">
+              <span class="section-kicker">ALL EVENTS</span>
+              <span id="allEventsCount" class="count-chip">0</span>
+            </div>
+            <span id="nextCountdownBadge" class="next-countdown-chip">No upcoming</span>
+          </div>
+          <div id="allEventsList" class="header-events-list"></div>
+        </section>
+      </header>
+
+      <!-- Scrollable Workspace Body -->
+      <main class="main-body">
+        <!-- Connect / Auth Card -->
+        <section id="authCard" class="auth-card hidden">
+          <h2 class="auth-title">Connect Google Calendar</h2>
+          <p id="authDesc" class="auth-desc">
+            Sign in with your Google account to load your calendars, respect per-event reminders, and trigger 1-minute pre-start popups on Windows 11.
+          </p>
+          <button id="connectBtn" type="button" class="primary-btn">
+            Connect Google Account
+          </button>
+        </section>
+
+        <!-- Error / Diagnostic Banner -->
+        <div id="errorBanner" class="error-banner hidden" role="alert">
+          <span id="errorText" class="error-text"></span>
+          <button id="retrySyncBtn" type="button" class="link-btn">Retry</button>
+        </div>
+
+        <!-- Active Reminder Controls (if any notifications/popups are pending action) -->
+        <section id="activeAlertsSection" class="active-alerts hidden" aria-label="Active reminders">
+          <div class="subhead-row">
+            <span class="section-kicker">ACTIVE REMINDERS</span>
+          </div>
+          <div id="activeAlertsList" class="active-alerts-list"></div>
+        </section>
+
+        <!-- Navigation Tabs -->
+        <nav id="viewTabs" class="view-tabs" aria-label="Views">
+          <button id="tabAgenda" type="button" class="tab-btn active" data-tab="agenda">
+            Today&rsquo;s Agenda
+            <span id="todayCountChip" class="tab-count">0</span>
+          </button>
+          <button id="tabCalendars" type="button" class="tab-btn" data-tab="calendars">
+            Calendars
+            <span id="calendarsCountChip" class="tab-count">0</span>
+          </button>
+        </nav>
+
+        <!-- Today's Agenda View -->
+        <section id="agendaView" class="tab-panel" aria-labelledby="tabAgenda">
+          <div class="panel-meta-row">
+            <span id="todayDateLabel" class="panel-meta-text"></span>
+            <span id="lastSyncLabel" class="panel-meta-text"></span>
+          </div>
+          <div id="todayAgendaList" class="agenda-list"></div>
+        </section>
+
+        <!-- Calendars Selector View -->
+        <section id="calendarsView" class="tab-panel hidden" aria-labelledby="tabCalendars">
+          <div class="panel-meta-row">
+            <span class="panel-meta-text">Toggle alerts per calendar</span>
+            <span id="enabledCalSummary" class="panel-meta-text"></span>
+          </div>
+          <div id="calendarsList" class="calendars-list"></div>
+
+          <div id="accountFooter" class="account-footer hidden">
+            <span id="footerEmail" class="footer-email"></span>
+            <button id="disconnectBtn" type="button" class="danger-link-btn">Disconnect</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

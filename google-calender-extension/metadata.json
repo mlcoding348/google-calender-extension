@@ -1,0 +1,6 @@
+{
+  "name": "google-calender-extension",
+  "description": "Manifest V3 Chrome Extension for Windows 11 with persistent Google Calendar desktop notifications and 1-minute pre-start popup reminders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
